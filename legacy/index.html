@@ -1,0 +1,89 @@
+<!doctype html><html lang="pl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#161513"><link rel=manifest href=app.webmanifest><link rel=apple-touch-icon href=icon.png><title>Stones Chronicles • Dolina Szronu</title>
+<style>
+*{box-sizing:border-box;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html{font-size:clamp(.84px,min(.125vw,.25dvh),1.65px);background:#121311;color:#ffefc7;font-family:Arial,sans-serif}
+body{margin:0;font-size:13rem;overflow:hidden;touch-action:none;position:fixed;inset:0}
+#game{position:absolute;inset:0 max(env(safe-area-inset-right),9rem) env(safe-area-inset-bottom) max(env(safe-area-inset-left),9rem);pointer-events:none}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+button,.panel,dialog,#target{border:1.5rem solid #b89a5c;background:linear-gradient(145deg,#322c24f5,#100f0eef);color:#fff1cf;box-shadow:0 0 0 1rem #20150e,inset 0 0 0 2rem #100d0b,0 2rem 5rem #0006;text-shadow:0 1rem 2rem black;border-radius:4rem}
+button{padding:7rem;font:bold 13rem Arial;cursor:pointer;pointer-events:auto;min-height:36rem;touch-action:manipulation}
+button:active,.on{background:linear-gradient(#735228,#3e2813);border-color:#ffe08b;color:#ffdb78;box-shadow:inset 0 0 9rem #ffc35766}
+button:disabled{opacity:.55}
+#game>*{position:absolute}#profile{top:7rem;left:0;display:flex;width:205rem;text-align:left;gap:6rem;padding:5rem}
+#portrait{width:47rem;background:#111 url(icon.png) center/cover;border:1rem solid #927343;display:flex;align-items:end}
+#portrait b{background:#1d160e;border:1rem solid #d5b475;padding:1rem 4rem}
+.g{flex:1;min-width:0}b,h3{color:#ffd47a}em{color:#a7e783;float:right;font-style:normal}.bar{height:13rem;line-height:13rem;background:#080808;text-align:center;position:relative;font-size:10rem;margin-top:3rem;color:white;box-shadow:0 0 0 1rem #65533b}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#ec6357,#791617)}.blue i{background:linear-gradient(#4dade6,#114f83)}.bar span{position:relative}
+#quest{top:78rem;left:0;width:180rem;text-align:left;background:#171410da;padding:9rem;font:12rem/1.5 Arial}
+#target{top:8rem;left:50%;transform:translateX(-50%);width:188rem;text-align:center;padding:6rem;font-weight:bold}
+#mini{top:6rem;right:0;width:98rem;height:98rem;padding:4rem;background:linear-gradient(135deg,#fff1bc,#583913,#daa954,#25180f);border-radius:50%}#mini canvas{border-radius:50%;border:2rem solid #201913}
+#place{right:0;top:106rem;width:99rem;text-align:center;font:bold 12rem Georgia;text-shadow:0 1px 3px black,0 0 3px black,1px 0 2px black}
+.round{border-radius:50%;background:radial-gradient(circle at 45% 28%,#675039,#251b13 70%);border:3rem ridge #e5bf74}
+#menu{right:107rem;top:9rem;width:47rem;height:47rem;font-size:23rem;line-height:22rem}
+#bag{right:159rem;top:10rem;width:45rem;height:45rem;padding:3rem}
+#joy{pointer-events:auto;touch-action:none;left:5rem;bottom:15rem;width:119rem;height:119rem;border-radius:100%;background:radial-gradient(#14100fbb,#403a34aa 62%,#211a13bb 63%);border:4rem ridge #bd9b61;box-shadow:0 2px 6px #0007;display:grid;place-items:center}
+#joy:before{content:'▲';position:absolute;top:2rem;color:#ffe0a2;text-shadow:0 88rem #eed49b}#knob{height:53rem;width:53rem;border-radius:100%;background:radial-gradient(circle at 38% 30%,#fff5d6,#a6754c 45%,#3a2116 73%);border:2rem ridge #ffcf84;box-shadow:0 4px 8px #0009}
+#auto{bottom:141rem;left:10rem;font-size:12rem}#action{bottom:141rem;left:78rem}
+#fight{bottom:12rem;right:0;width:84rem;height:84rem;padding:11rem;background:radial-gradient(circle at 40% 25%,#d73c20,#700709 58%,#280404);touch-action:none}
+.hot{bottom:109rem;right:0;width:51rem;height:51rem;padding:2rem;position:relative}
+#wind{right:59rem;bottom:94rem}#red{right:99rem;bottom:9rem}#blue{right:122rem;bottom:61rem}
+.hot span,.slot span{position:absolute;right:3rem;bottom:1rem;color:white;text-shadow:0 1px 3px #000,0 0 3px #000}
+.icon{display:inline-block;width:33rem;height:33rem;vertical-align:middle;object-fit:contain;pointer-events:none}
+.hot .icon,#bag .icon{width:100%;height:100%}
+#log{bottom:19rem;left:50%;transform:translateX(-50%);max-width:49%;text-align:center;background:#110d09c9;border-inline:2rem solid #d6b877;padding:5rem 13rem;text-shadow:0 1px black;font:bold 12rem/1.25 Arial}
+#xp{bottom:3rem;left:0;right:0;height:6rem;background:#100e0a}#xp i{background:linear-gradient(#ffe69a,#bc7724)}
+dialog{padding:0;width:min(670rem,90vw);height:min(366rem,94dvh);max-height:96dvh;max-width:96vw;color:#f5e8ca;background:linear-gradient(135deg,#242019,#100f0d 64%);overflow:hidden}
+dialog::backdrop{background:#08060270}
+header,.row,.tabs{display:flex;align-items:center;gap:8rem;padding:6rem 10rem;border-bottom:1px solid #736044}
+header{height:49rem;background:#31291e}header button{min-width:38rem}
+h2,h3,p{margin:5rem 0}h2{font: bold 18rem Georgia;color:#ffdf95}p{line-height:1.55}
+#content{overflow:auto;height:calc(100% - 49rem);touch-action:pan-y;padding:10rem;overscroll-behavior:contain}
+.tabs{padding:0 0 7rem;margin-bottom:6rem}.tabs button{flex:1}.row{padding:6rem 3rem;min-height:42rem}small{font-size:12rem;color:#c7bcaa}
+.tiles,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5rem}.tiles button{height:80rem}.tiles .icon{display:block;margin:auto auto 4rem;width:40rem;height:40rem}
+.cols{display:grid;grid-template-columns:1fr 1.3fr;gap:12rem}.slot{min-width:0;padding:2rem;height:43rem;position:relative;background:#0d0b09;border-color:#68583a}.slot:disabled{font-size:10rem;padding:0}.slot .icon{width:37rem;height:37rem}.slot.on{border-color:gold}.grid{gap:3rem}.bag{grid-template-columns:repeat(6,1fr)}.detail{margin-top:7rem;background:#2c251abb;padding:7rem}
+#rotate{display:none}#world{width:100%;height:248rem;object-fit:contain}
+@media(orientation:portrait){#rotate{display:grid;position:fixed;inset:0;background:linear-gradient(#100d09dd,#100d09ee),url(snow.webp) center/cover;place-content:center;text-align:center;font:20px/1.8 Georgia;padding:30px;z-index:5}#rotate b{font-size:28px}#rotate span{font-size:56px}}
+body{transform-origin:0 0}html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+#zoom{display:flex;right:110rem;top:61rem;gap:2rem;pointer-events:auto}
+#zoom button{font-size:17rem;min-width:36rem;padding:3rem}
+#zoom #reset{font-size:12rem;width:51rem}
+.tools{display:flex;gap:6rem;position:sticky;top:-10rem;background:#1a1713;padding:6rem 0;z-index:2}
+.tools>*{min-width:0;flex:1;background:#0d0b09;border:1px solid #ae9156;border-radius:4rem;color:#ffe4ae;padding:6rem;font:16px Arial;min-height:39rem;user-select:text;-webkit-user-select:text}
+details{border-bottom:1px solid #584732}summary{cursor:pointer;padding:7rem;line-height:24rem}details>div{background:#332c21;padding:9rem;line-height:1.55}
+@media(max-height:360px){#zoom{top:60rem}#quest{top:70rem}}
+
+.inspection .icon{width:53rem;height:66rem}
+.inspection{display:inline-block;vertical-align:middle;margin-right:8rem;background:#0d0b09;border:1px solid #695536;border-radius:4rem}
+.dropList{display:flex;flex-wrap:wrap;gap:4rem 10rem}
+.dropList span{display:inline-block}
+.dropList .icon{width:26rem;height:30rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.thumb,.skillPic,.tilePic,.bigPic,.face{object-fit:contain;vertical-align:middle}
+.thumb,.skillPic{width:37rem;height:37rem;margin-right:6rem}
+.face{float:left;width:82rem;height:48rem;margin-right:10rem}
+.hot .skillPic{width:100%;height:100%;margin:0}
+#target .thumb{float:left;margin:0 3rem 0 0;width:30rem;height:28rem}
+#portrait{background-position:12% center}
+.artGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6rem;margin-top:8rem}
+.artGrid button{min-width:0;display:grid;align-content:start;overflow-wrap:anywhere;font-size:12rem}
+.tilePic{height:74rem;width:100%;margin-bottom:5rem}
+.maps .tilePic{height:96rem}
+.bigPic{width:100%;height:170rem;display:block}
+
+.blades{position:relative;width:100%;height:100%}.blades img{position:absolute;height:106%;width:100%;left:0;top:-3%;transform:rotate(22deg);filter:drop-shadow(0 1px 2px black) brightness(1.6)}
+.blades img+img{transform:scaleX(-1) rotate(22deg)}
+.noIcon{font-size:10rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#stamp{bottom:13rem;left:136rem;font:bold 11rem Arial;color:#fff4cf;text-shadow:0 1px 2px black;background:#1a110bcc;padding:4rem 6rem;border-radius:4rem}
+</style>
+<canvas id=field></canvas><div id=game>
+<button id=profile onclick="panel(1)"><div id=portrait><b id=lvl></b></div><div class=g>KongStrong <em id=gs></em><div class=bar id=hp></div><div class="bar blue" id=mp></div></div></button>
+<button id=quest onclick="panel(3)"></button><div hidden id=target></div>
+<button id=mini onclick="panel(5)"><canvas id=radar width=200 height=200></canvas></button><div id=place></div>
+<button class=round id=menu onclick="panel(0)">☰</button><button class=round id=bag aria-label="Ekwipunek" onclick="panel(4)"></button>
+<div id=zoom><button aria-label="Oddal" onclick="zoomTo(cameraZoom-.1)">−</button><button id=reset title="Przywróć widok" onclick="zoomTo(1)">100%</button><button aria-label="Przybliż" onclick="zoomTo(cameraZoom+.1)">+</button></div><div id=joy><div id=knob></div></div><button id=action onclick="interact()">Zbierz</button>
+<button class=round id=fight aria-label="Atak"></button><button class=hot id=fire onclick="cast(0)" aria-label="Żar"></button><button class=hot id=wind onclick="cast(1)" aria-label="Wir"></button><button class=hot id=red onclick="drink(0)" aria-label="Życie"></button><button class=hot id=blue onclick="drink(1)" aria-label="Mana"></button>
+<div id=stamp>v0.5</div><div id=log>Dotknij ziemi, aby iść, lub użyj joysticka</div><div class=bar id=xp><i></i></div></div>
+<dialog id=win><header><button onclick="panel(0)">☰</button><h2 class=g id=title></h2><b id=cash></b><button onclick="win.close()">✕</button></header><div id=content></div></dialog>
+<div id=rotate><span>↻</span><b>Stones Chronicles</b>Obróć telefon poziomo<br><small style="font-size:15px">Wyłącz blokadę orientacji ekranu</small></div>
+<script src=data.js></script><script src=view.js></script><script src=vnum.js></script><script src=png0.js></script><script src=png1.js></script><script src=png2.js></script><script src=png3.js></script><script src=catalog.js></script><script src=art-index.js></script><script src=art.js></script><script src=motion.js></script><script src=world.js></script>
